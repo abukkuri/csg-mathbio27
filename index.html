@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematical Models of Eco-Evolutionary Dynamics: From Cells to Ecosystems</title>
+<meta name="description" content="A two-day mathematical biology conference at City St George’s, University of London, 29–30 June.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧬</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f7f6;
+    --ink: #13262b;
+    --muted: #4d6168;
+    --line: #cdd9d6;
+    --cell: #b0306a;      /* day 1 */
+    --eco: #2c7a4b;       /* day 2 */
+    --panel: #ffffff;
+    --max: 68rem;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 1.0625rem/1.6 "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  h1, h2, h3 { font-family: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; line-height: 1.1; margin: 0; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+
+  header.top { border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; justify-content: space-between; padding-top: .9rem; padding-bottom: .9rem; }
+  header.top strong { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; }
+  nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+  nav a { text-decoration: none; color: var(--muted); font-weight: 600; }
+  nav a:hover { color: var(--ink); text-decoration: underline; }
+
+  .hero { padding: 4rem 0 0; }
+  .hero h1 { font-size: clamp(2.25rem, 6.2vw, 4.75rem); font-weight: 700; letter-spacing: -.02em; max-width: 18ch; }
+  .hero h1 span { display: block; font-weight: 500; color: var(--muted); font-size: .6em; letter-spacing: -.01em; margin-top: .6rem; }
+  .when { margin: 1.75rem 0 0; font-size: 1.25rem; font-weight: 600; }
+  .when small { display: block; font-weight: 400; color: var(--muted); font-size: 1.05rem; }
+
+  .curve { margin-top: 2.5rem; }
+  .curve svg { display: block; width: 100%; height: auto; }
+  .scale { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; border-top: 1px solid var(--line); padding: 1rem 0 0; }
+  .scale p { margin: 0; font-weight: 600; }
+  .scale p:last-child { text-align: right; }
+  .scale .d1 { color: var(--cell); } .scale .d2 { color: var(--eco); }
+  .scale small { display: block; font-weight: 400; color: var(--muted); }
+
+  section { padding: 4.5rem 0 0; }
+  section h2 { font-size: clamp(1.6rem, 3.2vw, 2.25rem); margin-bottom: 1.25rem; }
+  .prose { max-width: 42rem; }
+  .prose p { margin: 0 0 1rem; }
+
+  .days { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .day { background: var(--panel); border-top: 6px solid; padding: 1.5rem 1.5rem 1.75rem; }
+  .day.one { border-color: var(--cell); } .day.two { border-color: var(--eco); }
+  .day h3 { font-size: 1.5rem; margin-bottom: .25rem; }
+  .day .date { margin: 0 0 1rem; color: var(--muted); font-weight: 600; }
+  .day ul { margin: 0 0 1.25rem; padding-left: 1.2rem; }
+  .day li { margin-bottom: .4rem; }
+  .tba { margin: 0; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); }
+
+  .info { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .info h3 { font-size: 1.25rem; margin-bottom: .5rem; }
+  .info p { margin: 0 0 1rem; max-width: 34rem; }
+  .btn { display: inline-block; padding: .7rem 1.2rem; background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; border-radius: 3px; }
+  .btn[aria-disabled="true"] { background: transparent; color: var(--muted); border: 1.5px solid var(--line); cursor: default; }
+
+  footer { margin-top: 5rem; border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: .95rem; }
+
+  @media (max-width: 760px) {
+    .days, .info { grid-template-columns: 1fr; gap: 1.5rem; }
+    .hero { padding-top: 2.5rem; }
+    section { padding-top: 3rem; }
+    .scale p:last-child { text-align: left; }
+    .scale { grid-template-columns: 1fr; gap: .75rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <strong>Eco-Evo Dynamics 2027</strong>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#programme">Programme</a>
+      <a href="#venue">Venue</a>
+      <a href="#register">Registration</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero wrap">
+    <h1>Mathematical Models of Eco-Evolutionary Dynamics <span>From cells to ecosystems</span></h1>
+    <p class="when">29–30 June 2027
+      <small>City St George’s, University of London</small>
+    </p>
+
+    <!-- Fast, small oscillations on the left (cells); slow, large ones on the right (ecosystems) -->
+    <div class="curve">
+      <svg viewBox="0 0 1200 160" role="img" aria-label="A wave that starts with rapid small oscillations and slows into long, large oscillations, shifting from magenta to green.">
+        <defs>
+          <linearGradient id="g" x1="0" x2="1200" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#b0306a"/>
+            <stop offset="1" stop-color="#2c7a4b"/>
+          </linearGradient>
+        </defs>
+        <line x1="0" y1="80" x2="1200" y2="80" stroke="#cdd9d6" stroke-width="1"/>
+        <line x1="600" y1="8" x2="600" y2="152" stroke="#cdd9d6" stroke-width="1" stroke-dasharray="4 5"/>
+        <path fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round"
+          d="M0 80 q12 -30 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0
+             q30 -70 60 0 t60 0 t60 0 t60 0 t60 0 t60 0
+             q60 -110 120 0 t120 0 t120 0 t120 0"/>
+      </svg>
+    </div>
+    <div class="scale">
+      <p class="d1">Day 1: cells to organisms <small>Emphasis on biomedicine</small></p>
+      <p class="d2">Day 2: organisms to ecosystems <small>Emphasis on biodiversity and conservation</small></p>
+    </div>
+  </div>
+
+  <section id="about" class="wrap">
+    <h2>About the conference</h2>
+    <div class="prose">
+      <p>Evolution and ecology shape each other: populations change the environments they live in, and those environments in turn change which traits succeed. Mathematical models let us follow these feedbacks across scales, from the cells in a tumour or infection to the species in a threatened ecosystem.</p>
+      <p>This two-day mathematical biology conference brings together researchers who build and analyse these models. The first day looks at cells and organisms with a focus on biomedicine. The second moves up to organisms and ecosystems, with a focus on biodiversity and conservation.</p>
+    </div>
+  </section>
+
+  <section id="programme" class="wrap">
+    <h2>Programme</h2>
+    <div class="days">
+      <article class="day one">
+        <h3>Day 1: cells to organisms</h3>
+        <p class="date">29 June</p>
+        <ul><!-- TODO: edit these themes to match the real programme -->
+          <li>Evolution of resistance in cancer and infection</li>
+          <li>Microbial communities and within-host dynamics</li>
+          <li>Models that link treatment, ecology and evolution</li>
+        </ul>
+        <p class="tba">Timetable and speakers to be announced.</p>
+      </article>
+      <article class="day two">
+        <h3>Day 2: organisms to ecosystems</h3>
+        <p class="date">30 June</p>
+        <ul><!-- TODO: edit these themes to match the real programme -->
+          <li>Coexistence and the maintenance of biodiversity</li>
+          <li>Evolutionary responses to environmental change</li>
+          <li>Modelling for conservation decisions</li>
+        </ul>
+        <p class="tba">Timetable and speakers to be announced.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="venue" class="wrap">
+    <div class="info">
+      <div>
+        <h2>Venue</h2>
+        <h3>City St George’s, University of London</h3>
+        <p>Full venue details, room information and travel directions will be added here.</p>
+        <!-- TODO: add campus address, map link, accessibility and travel information -->
+      </div>
+      <div id="register">
+        <h2>Registration</h2>
+        <p>Registration is not open yet. Details on fees, deadlines and abstract submission will be posted here.</p>
+        <!-- TODO: when ready, replace href="#" with your registration link and remove aria-disabled -->
+        <a class="btn" href="#" aria-disabled="true">Registration opens soon</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap">
+    <h2>Contact</h2>
+    <div class="prose">
+      <p>Questions about the conference? Email the organisers at <!-- TODO --> <a href="mailto:organisers@example.org">organisers@example.org</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Mathematical Models of Eco-Evolutionary Dynamics: From Cells to Ecosystems. 29–30 June 2027, City St George’s, University of London.</div>
+</footer>
+
+</body>
+</html>
